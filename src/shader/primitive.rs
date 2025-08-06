@@ -22,7 +22,7 @@ impl shader::Primitive for Primitive {
         format: TextureFormat,
         storage: &mut Storage,
         _bounds: &Rectangle,
-        _viewport: &Viewport,
+        viewport: &Viewport,
     ) {
         if !storage.has::<StorageData>() {
             storage.store(StorageData {
@@ -38,11 +38,16 @@ impl shader::Primitive for Primitive {
         data.pipeline.update(
             queue,
             &Uniform {
-                seconds: data
+                secs: data
                     .start_time
                     .elapsed()
                     .expect("failed to get elapsed time")
                     .as_secs_f32(),
+                res: [
+                    viewport.physical_size().width,
+                    viewport.physical_size().height,
+                ],
+                _padding: [0.0],
             },
         );
     }

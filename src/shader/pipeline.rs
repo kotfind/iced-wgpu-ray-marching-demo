@@ -3,11 +3,11 @@ use iced::widget::shader::wgpu::{
     include_wgsl,
     util::{BufferInitDescriptor, DeviceExt},
     BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayoutDescriptor,
-    BindGroupLayoutEntry, BindingType, BlendState, Buffer, BufferBindingType, BufferUsages,
-    ColorTargetState, ColorWrites, CommandEncoder, Device, FragmentState, IndexFormat, LoadOp,
-    MultisampleState, Operations, PipelineLayoutDescriptor, PrimitiveState, Queue,
-    RenderPassColorAttachment, RenderPassDescriptor, RenderPipeline, RenderPipelineDescriptor,
-    ShaderStages, StoreOp, TextureFormat, TextureView, VertexState,
+    BindGroupLayoutEntry, BindingType, BlendState, Buffer, BufferBindingType, BufferDescriptor,
+    BufferUsages, ColorTargetState, ColorWrites, CommandEncoder, Device, FragmentState,
+    IndexFormat, LoadOp, MultisampleState, Operations, PipelineLayoutDescriptor, PrimitiveState,
+    Queue, RenderPassColorAttachment, RenderPassDescriptor, RenderPipeline,
+    RenderPipelineDescriptor, ShaderStages, StoreOp, TextureFormat, TextureView, VertexState,
 };
 
 use crate::shader::{
@@ -46,10 +46,11 @@ impl Pipeline {
         let vertex_shader = device.create_shader_module(include_wgsl!("./vertex.wgsl"));
         let fragment_shader = device.create_shader_module(include_wgsl!("./fragment.wgsl"));
 
-        let uniform_buffer = device.create_buffer_init(&BufferInitDescriptor {
+        let uniform_buffer = device.create_buffer(&BufferDescriptor {
             label: None,
             usage: BufferUsages::UNIFORM | BufferUsages::COPY_DST,
-            contents: bytes_of(&Uniform::default()),
+            size: size_of::<Uniform>() as u64,
+            mapped_at_creation: false,
         });
 
         let uniform_bind_group_layout =
