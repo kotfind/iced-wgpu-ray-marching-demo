@@ -1,12 +1,18 @@
-use spirv_std::glam::{vec3, Vec2, Vec3};
+use spirv_std::{
+    glam::{vec3, Vec2, Vec3},
+    num_traits::Pow,
+};
 
 use crate::uniform::Uniform;
 
 type Color = Vec3;
 
+const WHITE: Color = vec3(1.0, 1.0, 1.0);
+
 const MAX_ITER: usize = 500;
 const HIT_EPS: f32 = 1e-2;
 const MAX_LEN: f32 = 100.0;
+
 const NORM_EPS: f32 = 1e-3;
 
 const LIGHT_POS: Vec3 = vec3(5.0, 5.0, 0.0);
@@ -28,16 +34,17 @@ fn norm(p: Vec3) -> Vec3 {
     vec3(dx - d, dy - d, dz - d).normalize()
 }
 
-fn get_item_color(p: Vec3) -> Color {
+fn get_item_color(p: Vec3, dir: Vec3) -> Color {
     let norm = norm(p);
     let light_dir = (LIGHT_POS - p).normalize();
 
     let ambient = 0.2;
     let diffuse = norm.dot(light_dir).max(0.0);
+    let specular = light_dir.reflect(norm).dot(dir).max(0.0).pow(5.0);
 
-    let color = vec3(1.0, 0.0, 0.0);
+    let self_color = vec3(1.0, 0.0, 0.0);
 
-    color * (ambient + diffuse)
+    self_color * (ambient + diffuse) + WHITE * specular
 }
 
 fn get_bg_color(dir: Vec3) -> Color {
@@ -52,7 +59,7 @@ fn cast_ray(orig: Vec3, dir: Vec3) -> Color {
         let d = sdf(p);
 
         if d < HIT_EPS || n >= MAX_ITER {
-            return get_item_color(p);
+            return get_item_color(p, dir);
         }
 
         p += dir * d;
