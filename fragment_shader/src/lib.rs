@@ -1,25 +1,17 @@
 #![no_std]
 
+// HACK to view warnings:
+// #![deny(warnings)]
+
 use spirv_std::{
-    glam::{vec2, vec3, vec4, UVec2, Vec2, Vec3, Vec4},
-    num_traits::Float,
+    glam::{vec2, vec4, Vec4},
     spirv,
 };
 
-#[repr(C)]
-#[derive(Debug, Copy, Clone)]
-pub struct Uniform {
-    secs: f32,
-    res: UVec2,
-}
+use crate::{run::run, uniform::Uniform};
 
-fn main(uv: Vec2, uni: &Uniform) -> Vec3 {
-    if uv.length() < 1.0 {
-        vec3(uni.secs.sin() * 0.5 + 0.5, uni.secs.cos() * 0.5 + 0.5, 1.0)
-    } else {
-        vec3(1.0, 1.0, 1.0)
-    }
-}
+mod run;
+mod uniform;
 
 #[spirv(fragment)]
 pub fn fs_main(
@@ -31,6 +23,6 @@ pub fn fs_main(
     let res = uni.res.as_vec2();
     let uv = (cord - res / 2.0) / res.x.min(res.y) * 2.0;
 
-    let color = main(uv, uni);
+    let color = run(uv, uni);
     *output = vec4(color.x, color.y, color.z, 1.0);
 }
