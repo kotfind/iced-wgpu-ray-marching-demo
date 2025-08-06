@@ -2,11 +2,11 @@ use std::time::Instant;
 
 use iced::{Element, Subscription, Task};
 
-use crate::shader::{self, Shader};
+use crate::render::{self, Shader};
 
 #[derive(Clone, Debug)]
 pub enum Msg {
-    ShaderMsg(shader::Msg),
+    ShaderMsg(render::Msg),
     Tick(Instant),
 }
 

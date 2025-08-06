@@ -1,7 +1,7 @@
 use crate::app::App;
 
 mod app;
-mod shader;
+mod render;
 
 fn main() -> anyhow::Result<()> {
     iced::application("Iced Shader Demo", App::update, App::view)

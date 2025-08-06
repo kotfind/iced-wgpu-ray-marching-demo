@@ -4,7 +4,7 @@ use iced::{
     Rectangle,
 };
 
-use crate::shader::primitive::Primitive;
+use crate::render::primitive::Primitive;
 
 use super::widget::Msg;
 
