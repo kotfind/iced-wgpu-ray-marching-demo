@@ -9,7 +9,7 @@ use iced::{
     Rectangle,
 };
 
-use crate::shader::{pipeline::Pipeline, uniform::Uniform};
+use crate::render::{pipeline::Pipeline, uniform::Uniform};
 
 #[derive(Debug)]
 pub(super) struct Primitive {}

@@ -1,6 +1,6 @@
 use iced::{Element, Length::Fill, Task};
 
-use crate::shader::program::Program;
+use crate::render::program::Program;
 
 #[derive(Clone, Debug)]
 pub enum Msg {}

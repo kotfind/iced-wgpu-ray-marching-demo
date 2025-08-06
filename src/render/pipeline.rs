@@ -10,7 +10,7 @@ use iced::widget::shader::wgpu::{
     RenderPipelineDescriptor, ShaderStages, StoreOp, TextureFormat, TextureView, VertexState,
 };
 
-use crate::shader::{
+use crate::render::{
     data::{Vertex, INDICES, VERTICES},
     uniform::Uniform,
 };
