@@ -43,7 +43,8 @@ impl Pipeline {
 
         let index_count = INDICES.len();
 
-        let shader = device.create_shader_module(include_wgsl!("./shader.wgsl"));
+        let vertex_shader = device.create_shader_module(include_wgsl!("./vertex.wgsl"));
+        let fragment_shader = device.create_shader_module(include_wgsl!("./fragment.wgsl"));
 
         let uniform_buffer = device.create_buffer_init(&BufferInitDescriptor {
             label: None,
@@ -86,12 +87,12 @@ impl Pipeline {
 
             layout: Some(&layout),
             vertex: VertexState {
-                module: &shader,
+                module: &vertex_shader,
                 entry_point: "vs_main",
                 buffers: &[Vertex::buffer_layout()],
             },
             fragment: Some(FragmentState {
-                module: &shader,
+                module: &fragment_shader,
                 entry_point: "fs_main",
                 targets: &[Some(ColorTargetState {
                     format,

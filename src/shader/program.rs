@@ -18,15 +18,4 @@ impl shader::Program<Msg> for Program {
     fn draw(&self, _state: &Self::State, _cursor: Cursor, _bounds: Rectangle) -> Primitive {
         Primitive {}
     }
-
-    // fn update(
-    //     &self,
-    //     _state: &mut Self::State,
-    //     event: Event,
-    //     _bounds: Rectangle,
-    //     _cursor: Cursor,
-    //     _shell: &mut iced::advanced::Shell<'_, Msg>,
-    // ) -> (event::Status, Option<Msg>) {
-    //     (event::Status::Ignored, None)
-    // }
 }
