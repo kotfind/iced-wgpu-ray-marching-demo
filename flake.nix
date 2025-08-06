@@ -21,7 +21,11 @@
       pkgs = import nixpkgs {inherit system;};
       inherit (pkgs) lib;
 
-      fenixToolchain = fenix.packages.${system}.latest;
+      fenixToolchain = fenix.packages.${system}.toolchainOf {
+        channel = "nightly";
+        date = "2025-06-23";
+        sha256 = "sha256-UAoZcxg3iWtS+2n8TFNfANFt/GmkuOMDf7QAE0fRxeA=";
+      };
 
       craneLib = (crane.mkLib pkgs).overrideToolchain (_:
         fenixToolchain.withComponents [
@@ -29,6 +33,10 @@
           "cargo"
           "rustfmt"
           "clippy"
+
+          "rust-src"
+          "rustc-dev"
+          "llvm-tools-preview"
         ]);
 
       inherit (craneLib) devShell cleanCargoSource buildPackage buildDepsOnly;
@@ -66,6 +74,8 @@
           xorg.libXrandr
           wayland
           libxkbcommon
+
+          stdenv.cc.cc.lib
         ]);
       };
     in {
