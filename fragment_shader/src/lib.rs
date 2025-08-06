@@ -1,7 +1,7 @@
 #![no_std]
 
 use spirv_std::{
-    glam::{vec2, vec4, UVec2, Vec2, Vec4},
+    glam::{vec2, vec3, vec4, UVec2, Vec2, Vec3, Vec4},
     num_traits::Float,
     spirv,
 };
@@ -13,16 +13,11 @@ pub struct Uniform {
     res: UVec2,
 }
 
-fn main(uv: Vec2, uni: &Uniform) -> Vec4 {
+fn main(uv: Vec2, uni: &Uniform) -> Vec3 {
     if uv.length() < 1.0 {
-        vec4(
-            uni.secs.sin() * 0.5 + 0.5,
-            uni.secs.cos() * 0.5 + 0.5,
-            0.0,
-            1.0,
-        )
+        vec3(uni.secs.sin() * 0.5 + 0.5, uni.secs.cos() * 0.5 + 0.5, 1.0)
     } else {
-        vec4(1.0, 1.0, 1.0, 1.0)
+        vec3(1.0, 1.0, 1.0)
     }
 }
 
@@ -36,5 +31,6 @@ pub fn fs_main(
     let res = uni.res.as_vec2();
     let uv = (cord - res / 2.0) / res.x.min(res.y) * 2.0;
 
-    *output = main(uv, uni);
+    let color = main(uv, uni);
+    *output = vec4(color.x, color.y, color.z, 1.0);
 }
