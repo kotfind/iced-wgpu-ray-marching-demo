@@ -1,6 +1,5 @@
 #![no_std]
-
-// HACK to view warnings:
+// // HACK to view warnings:
 // #![deny(warnings)]
 
 use spirv_std::{
@@ -21,7 +20,9 @@ pub fn fs_main(
 ) {
     let cord = vec2(cord4d.x, cord4d.y);
     let res = uni.res.as_vec2();
-    let uv = (cord - res / 2.0) / res.x.min(res.y) * 2.0;
+
+    let mut uv = (cord - res / 2.0) / res.x.min(res.y) * 2.0;
+    uv.y = -uv.y;
 
     let color = run(uv, uni);
     *output = vec4(color.x, color.y, color.z, 1.0);
