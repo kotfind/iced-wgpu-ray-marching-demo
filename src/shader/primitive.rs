@@ -38,11 +38,11 @@ impl shader::Primitive for Primitive {
         data.pipeline.update(
             queue,
             &Uniform {
-                millis: data
+                seconds: data
                     .start_time
                     .elapsed()
                     .expect("failed to get elapsed time")
-                    .as_millis_f32(),
+                    .as_secs_f32(),
             },
         );
     }

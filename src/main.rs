@@ -1,5 +1,3 @@
-#![feature(duration_millis_float)]
-
 use crate::app::App;
 
 mod app;

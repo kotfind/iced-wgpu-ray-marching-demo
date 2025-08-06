@@ -1,5 +1,5 @@
 struct Uniform {
-    millis: f32,
+    seconds: f32,
 }
 
 @group(0)
@@ -13,7 +13,7 @@ fn fs_main(@builtin(position) coord: vec4<f32>) -> @location(0) vec4<f32> {
     return vec4<f32>(
         sin(uv.x / 30.0) / 2.0 + 0.5,
         sin(uv.y / 30.0) / 2.0 + 0.5,
-        sin(uniform.millis / 100.0),
+        sin(uniform.seconds * 10.0),
         1.0
     );
 }
