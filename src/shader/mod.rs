@@ -4,4 +4,5 @@ mod data;
 mod pipeline;
 mod primitive;
 mod program;
+mod uniform;
 mod widget;

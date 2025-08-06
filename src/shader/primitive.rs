@@ -1,3 +1,5 @@
+use std::time::SystemTime;
+
 use iced::{
     widget::shader::{
         self,
@@ -7,7 +9,7 @@ use iced::{
     Rectangle,
 };
 
-use crate::shader::pipeline::Pipeline;
+use crate::shader::{pipeline::Pipeline, uniform::Uniform};
 
 #[derive(Debug)]
 pub(super) struct Primitive {}
@@ -22,11 +24,27 @@ impl shader::Primitive for Primitive {
         _bounds: &Rectangle,
         _viewport: &Viewport,
     ) {
-        if !storage.has::<Pipeline>() {
-            storage.store(Pipeline::new(device, queue, format));
+        if !storage.has::<StorageData>() {
+            storage.store(StorageData {
+                pipeline: Pipeline::new(device, queue, format),
+                start_time: SystemTime::now(),
+            });
         }
 
-        // let mut pipeline = storage.get_mut::<Pipeline>();
+        let data = storage
+            .get_mut::<StorageData>()
+            .expect("StorageData should be initialized");
+
+        data.pipeline.update(
+            queue,
+            &Uniform {
+                millis: data
+                    .start_time
+                    .elapsed()
+                    .expect("failed to get elapsed time")
+                    .as_millis_f32(),
+            },
+        );
     }
 
     fn render(
@@ -36,8 +54,15 @@ impl shader::Primitive for Primitive {
         target: &TextureView,
         _clip_bounds: &Rectangle<u32>,
     ) {
-        let pipeline = storage.get::<Pipeline>().expect("pipeline is initialized");
+        let data = storage
+            .get::<StorageData>()
+            .expect("StorageData should be initialized");
 
-        pipeline.render(encoder, target);
+        data.pipeline.render(encoder, target);
     }
+}
+
+struct StorageData {
+    pipeline: Pipeline,
+    start_time: SystemTime,
 }
