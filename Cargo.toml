@@ -7,3 +7,4 @@ edition = "2021"
 anyhow = "1.0.95"
 bytemuck = "1.23.1"
 iced = "0.13.1"
+wgpu = { version = "*", features = ["spirv"] }

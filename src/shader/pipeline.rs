@@ -1,6 +1,6 @@
 use bytemuck::{bytes_of, cast_slice};
 use iced::widget::shader::wgpu::{
-    include_wgsl,
+    include_spirv, include_wgsl,
     util::{BufferInitDescriptor, DeviceExt},
     BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayoutDescriptor,
     BindGroupLayoutEntry, BindingType, BlendState, Buffer, BufferBindingType, BufferDescriptor,
@@ -44,7 +44,7 @@ impl Pipeline {
         let index_count = INDICES.len();
 
         let vertex_shader = device.create_shader_module(include_wgsl!("./vertex.wgsl"));
-        let fragment_shader = device.create_shader_module(include_wgsl!("./fragment.wgsl"));
+        let fragment_shader = device.create_shader_module(include_spirv!("./fragment.spv"));
 
         let uniform_buffer = device.create_buffer(&BufferDescriptor {
             label: None,
