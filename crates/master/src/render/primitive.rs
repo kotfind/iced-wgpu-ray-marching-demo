@@ -6,8 +6,6 @@ use iced::{
 };
 use wgpu::{CommandEncoder, Device, Queue, TextureFormat, TextureView, include_spirv};
 
-use wgpu_frag::Uniform;
-
 #[derive(Debug)]
 pub(super) struct Primitive {}
 
@@ -38,18 +36,12 @@ impl shader::Primitive for Primitive {
 
         data.state.uniform_data_mut().update(
             queue,
-            &Uniform {
-                secs: data
-                    .start_time
-                    .elapsed()
-                    .expect("failed to get elapsed time")
-                    .as_secs_f32(),
-                res: [
-                    viewport.physical_size().width,
-                    viewport.physical_size().height,
-                ],
-                ..Default::default()
-            },
+            data.start_time
+                .elapsed()
+                .expect("failed to get elapsed time")
+                .as_secs_f32(),
+            viewport.physical_size().width,
+            viewport.physical_size().height,
         );
     }
 

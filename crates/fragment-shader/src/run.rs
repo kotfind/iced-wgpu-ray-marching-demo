@@ -1,9 +1,7 @@
 use spirv_std::{
-    glam::{vec3, Vec2, Vec3},
-    num_traits::Pow,
+    glam::{Vec2, Vec3, vec3},
+    num_traits::{Float, Pow},
 };
-
-use crate::uniform::Uniform;
 
 type Color = Vec3;
 
@@ -72,9 +70,9 @@ fn cast_ray(orig: Vec3, dir: Vec3) -> Color {
     }
 }
 
-pub(crate) fn run(uv: Vec2, _uni: &Uniform) -> Color {
+pub(crate) fn run(uv: Vec2, time: f32) -> Color {
     let orig = vec3(0.0, 0.0, 0.0);
-    let dir = vec3(uv.x, uv.y, 1.0).normalize();
+    let dir = vec3(uv.x, uv.y, time.sin() * 0.5 + 0.5).normalize();
 
     cast_ray(orig, dir)
 }

@@ -6,7 +6,7 @@ const TARGET_NAME: &str = "spirv-unknown-spv1.6";
 
 fn main() {
     let build_result = SpirvBuilder::new(SHADER_CRATE_PATH, TARGET_NAME)
-        .print_metadata(MetadataPrintout::None)
+        .print_metadata(MetadataPrintout::Full)
         .build()
         .expect("failed to build shader");
 
