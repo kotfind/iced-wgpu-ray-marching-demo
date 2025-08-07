@@ -1,5 +1,3 @@
-use core::mem::MaybeUninit;
-
 use spirv_std::glam::{Vec3, vec3};
 
 pub(crate) trait Sdf {
@@ -17,10 +15,14 @@ pub(crate) trait Sdf {
     }
 }
 
-// HACK
-// I have absolutely no ideas on how to handle this better
-impl<T: Sdf> Sdf for MaybeUninit<T> {
+impl<F: Fn(Vec3) -> f32> Sdf for F {
     fn sdf(&self, p: Vec3) -> f32 {
-        unsafe { self.assume_init_ref() }.sdf(p)
+        self(p)
+    }
+}
+
+impl Sdf for f32 {
+    fn sdf(&self, _p: Vec3) -> f32 {
+        *self
     }
 }

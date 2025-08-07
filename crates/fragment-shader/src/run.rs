@@ -3,7 +3,7 @@ use spirv_std::{
     num_traits::Pow,
 };
 
-use crate::{scene, sdf::Sdf};
+use crate::{operators::SdfOps, scene::Scene, sdf::Sdf};
 
 type Color = Vec3;
 
@@ -54,7 +54,7 @@ fn cast_ray(orig: Vec3, dir: Vec3, scene: &impl Sdf) -> Color {
 }
 
 pub(crate) fn run(uv: Vec2, time: f32) -> Color {
-    let scene = scene::new(time);
+    let scene = Scene { time }.shift(0.0, 0.0, 15.0);
     let orig = vec3(0.0, 0.0, 0.0);
     let dir = vec3(uv.x, uv.y, 1.0).normalize();
 

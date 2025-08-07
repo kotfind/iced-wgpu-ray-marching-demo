@@ -33,6 +33,11 @@ pub(crate) trait SdfOps: Sdf + Sized {
     fn subtract<T>(self, r: T) -> Subtract<Self, T> {
         Subtract { l: self, r }
     }
+
+    /// Alias for `self.sdf`
+    fn apply(self, p: Vec3) -> f32 {
+        self.sdf(p)
+    }
 }
 
 pub(crate) struct Shift<T> {
