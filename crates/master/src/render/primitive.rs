@@ -6,7 +6,7 @@ use iced::{
 };
 use wgpu::{CommandEncoder, Device, Queue, TextureFormat, TextureView, include_spirv};
 
-use wgpu_frag::{State, Uniform};
+use wgpu_frag::Uniform;
 
 #[derive(Debug)]
 pub(super) struct Primitive {}
@@ -23,7 +23,11 @@ impl shader::Primitive for Primitive {
     ) {
         if !storage.has::<StorageData>() {
             storage.store(StorageData {
-                pipeline: State::new(device, format, include_spirv!(env!("fragment-shader.spv"))),
+                state: wgpu_frag::State::new(
+                    device,
+                    format,
+                    include_spirv!(env!("fragment-shader.spv")),
+                ),
                 start_time: SystemTime::now(),
             });
         }
@@ -32,7 +36,7 @@ impl shader::Primitive for Primitive {
             .get_mut::<StorageData>()
             .expect("StorageData should be initialized");
 
-        data.pipeline.update(
+        data.state.uniform_data_mut().update(
             queue,
             &Uniform {
                 secs: data
@@ -60,11 +64,11 @@ impl shader::Primitive for Primitive {
             .get::<StorageData>()
             .expect("StorageData should be initialized");
 
-        data.pipeline.render(encoder, target);
+        data.state.render(encoder, target);
     }
 }
 
 struct StorageData {
-    pipeline: State,
+    state: wgpu_frag::State,
     start_time: SystemTime,
 }

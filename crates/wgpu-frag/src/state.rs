@@ -1,11 +1,8 @@
-use wgpu::{CommandEncoder, Device, Queue, ShaderModuleDescriptor, TextureFormat, TextureView};
+use wgpu::{CommandEncoder, Device, ShaderModuleDescriptor, TextureFormat, TextureView};
 
 use crate::{
-    object::ObjectData,
-    pipeline::PipelineData,
-    render_pass,
-    shader::ShaderData,
-    uniform::{Uniform, UniformData},
+    object::ObjectData, pipeline::PipelineData, render_pass, shader::ShaderData,
+    uniform::UniformData,
 };
 
 #[derive(Debug)]
@@ -29,8 +26,8 @@ impl State {
         }
     }
 
-    pub fn update(&mut self, queue: &Queue, uniform: &Uniform) {
-        self.uniform_data.update(queue, uniform);
+    pub fn uniform_data_mut(&mut self) -> &mut UniformData {
+        &mut self.uniform_data
     }
 
     pub fn render(&self, encoder: &mut CommandEncoder, target: &TextureView) {

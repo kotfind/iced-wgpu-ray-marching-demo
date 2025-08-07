@@ -6,7 +6,7 @@ use wgpu::{
 };
 
 #[derive(Debug)]
-pub(super) struct UniformData {
+pub struct UniformData {
     buffer: Buffer,
     bind_group_layout: BindGroupLayout,
     bind_group: BindGroup,
@@ -55,7 +55,7 @@ impl UniformData {
         &self.bind_group_layout
     }
 
-    pub(super) fn update(&mut self, queue: &Queue, uniform: &Uniform) {
+    pub fn update(&mut self, queue: &Queue, uniform: &Uniform) {
         queue.write_buffer(&self.buffer, 0, bytes_of(uniform));
     }
 
