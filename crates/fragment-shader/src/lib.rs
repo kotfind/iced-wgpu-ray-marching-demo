@@ -10,7 +10,11 @@ use spirv_std::{
 
 use crate::run::run;
 
+mod objects;
+mod operators;
 mod run;
+mod scene;
+mod sdf;
 
 #[spirv(fragment)]
 pub fn fs_main(
