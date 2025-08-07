@@ -3,7 +3,7 @@ use spirv_std::{
     num_traits::Pow,
 };
 
-use crate::{scene, sdf::Sdf};
+use crate::{operators::norm, scene};
 
 type Color = Vec3;
 
@@ -15,8 +15,8 @@ const MAX_LEN: f32 = 100.0;
 
 const LIGHT_POS: Vec3 = vec3(5.0, 5.0, 0.0);
 
-fn get_item_color(p: Vec3, dir: Vec3, scene: &impl Sdf) -> Color {
-    let norm = scene.norm(p);
+fn get_item_color(p: Vec3, dir: Vec3, sdf: &impl Fn(Vec3) -> f32) -> Color {
+    let norm = norm(p, sdf);
     let light_dir = (LIGHT_POS - p).normalize();
 
     let ambient = 0.2;
@@ -32,15 +32,15 @@ fn get_bg_color(dir: Vec3) -> Color {
     vec3(0.1, 0.2, 0.3) * (dir.y * 0.5 + 0.5)
 }
 
-fn cast_ray(orig: Vec3, dir: Vec3, scene: &impl Sdf) -> Color {
+fn cast_ray(orig: Vec3, dir: Vec3, sdf: &impl Fn(Vec3) -> f32) -> Color {
     let mut p = orig;
     let mut n = 0usize;
 
     loop {
-        let d = scene.sdf(p);
+        let d = sdf(p);
 
         if d < HIT_EPS || n >= MAX_ITER {
-            return get_item_color(p, dir, scene);
+            return get_item_color(p, dir, sdf);
         }
 
         p += dir * d;
@@ -54,9 +54,9 @@ fn cast_ray(orig: Vec3, dir: Vec3, scene: &impl Sdf) -> Color {
 }
 
 pub(crate) fn run(uv: Vec2, time: f32) -> Color {
-    let scene = scene::new(time);
+    let sdf = |p| scene::sdf(p, time);
     let orig = vec3(0.0, 0.0, 0.0);
     let dir = vec3(uv.x, uv.y, 1.0).normalize();
 
-    cast_ray(orig, dir, &scene)
+    cast_ray(orig, dir, &sdf)
 }

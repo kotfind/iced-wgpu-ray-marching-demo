@@ -1,90 +1,39 @@
 use spirv_std::glam::{Quat, Vec3, vec3};
 
-use crate::sdf::Sdf;
-
-impl<T: Sdf> SdfOps for T {}
-
-pub(crate) trait SdfOps: Sdf + Sized {
-    fn vshift(self, shift: Vec3) -> Shift<Self> {
-        Shift { obj: self, shift }
-    }
-
-    fn shift(self, x: f32, y: f32, z: f32) -> Shift<Self> {
-        self.vshift(vec3(x, y, z))
-    }
-
-    /// Axis may or may not be normalized
-    fn vrotate(self, angle: f32, axis: Vec3) -> Rotate<Self> {
-        Rotate {
-            obj: self,
-            angle,
-            axis: axis.normalize(),
-        }
-    }
-
-    fn rotate(self, angle: f32, x: f32, y: f32, z: f32) -> Rotate<Self> {
-        self.vrotate(angle, vec3(x, y, z))
-    }
-
-    fn unite<T>(self, r: T) -> Unite<Self, T> {
-        Unite { l: self, r }
-    }
-
-    fn subtract<T>(self, r: T) -> Subtract<Self, T> {
-        Subtract { l: self, r }
-    }
+pub(crate) fn vshift(p: Vec3, shift: Vec3) -> Vec3 {
+    p - shift
 }
 
-pub(crate) struct Shift<T> {
-    obj: T,
-    shift: Vec3,
+pub(crate) fn shift(p: Vec3, x: f32, y: f32, z: f32) -> Vec3 {
+    vshift(p, vec3(x, y, z))
 }
 
-impl<T: Sdf> Sdf for Shift<T> {
-    fn sdf(&self, p: Vec3) -> f32 {
-        self.obj.sdf(p - self.shift)
-    }
+/// Axis may or may not be normalized
+pub(crate) fn vrotate(p: Vec3, angle: f32, axis: Vec3) -> Vec3 {
+    let q = Quat::from_axis_angle(axis.normalize(), angle);
+
+    q.inverse() * p
 }
 
-pub(crate) struct Rotate<T> {
-    obj: T,
-    angle: f32,
-
-    /// Should be normalized
-    axis: Vec3,
+pub(crate) fn rotate(p: Vec3, angle: f32, x: f32, y: f32, z: f32) -> Vec3 {
+    vrotate(p, angle, vec3(x, y, z))
 }
 
-impl<T: Sdf> Sdf for Rotate<T> {
-    fn sdf(&self, p: Vec3) -> f32 {
-        let q = Quat::from_axis_angle(self.axis, self.angle);
-        self.obj.sdf(q.inverse() * p)
-    }
+pub(crate) fn unite(d1: f32, d2: f32) -> f32 {
+    d1.min(d2)
 }
 
-pub(crate) struct Unite<L, R> {
-    l: L,
-    r: R,
+pub(crate) fn subtract(d1: f32, d2: f32) -> f32 {
+    d1.max(-d2)
 }
 
-impl<L: Sdf, R: Sdf> Sdf for Unite<L, R> {
-    fn sdf(&self, p: Vec3) -> f32 {
-        let l = self.l.sdf(p);
-        let r = self.r.sdf(p);
+pub(crate) fn norm(p: Vec3, sdf: impl Fn(Vec3) -> f32) -> Vec3 {
+    const NORM_EPS: f32 = 1e-3;
 
-        l.min(r)
-    }
-}
+    let d = sdf(p);
+    let dx = sdf(p + vec3(NORM_EPS, 0.0, 0.0));
+    let dy = sdf(p + vec3(0.0, NORM_EPS, 0.0));
+    let dz = sdf(p + vec3(0.0, 0.0, NORM_EPS));
 
-pub(crate) struct Subtract<L, R> {
-    l: L,
-    r: R,
-}
-
-impl<L: Sdf, R: Sdf> Sdf for Subtract<L, R> {
-    fn sdf(&self, p: Vec3) -> f32 {
-        let l = self.l.sdf(p);
-        let r = self.r.sdf(p);
-
-        l.max(-r)
-    }
+    vec3(dx - d, dy - d, dz - d).normalize()
 }
