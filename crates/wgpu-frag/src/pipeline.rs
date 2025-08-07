@@ -5,18 +5,18 @@ use wgpu::{
     BufferUsages, ColorTargetState, ColorWrites, CommandEncoder, Device, FragmentState,
     IndexFormat, LoadOp, MultisampleState, Operations, PipelineLayoutDescriptor, PrimitiveState,
     Queue, RenderPassColorAttachment, RenderPassDescriptor, RenderPipeline,
-    RenderPipelineDescriptor, ShaderStages, StoreOp, TextureFormat, TextureView, VertexState,
-    include_spirv, include_wgsl,
+    RenderPipelineDescriptor, ShaderModuleDescriptor, ShaderStages, StoreOp, TextureFormat,
+    TextureView, VertexState, include_wgsl,
     util::{BufferInitDescriptor, DeviceExt},
 };
 
-use crate::render::{
+use crate::{
     data::{INDICES, VERTICES, Vertex},
     uniform::Uniform,
 };
 
 #[derive(Debug)]
-pub(super) struct Pipeline {
+pub struct Pipeline {
     pipeline: RenderPipeline,
 
     vertex_buffer: Buffer,
@@ -28,7 +28,12 @@ pub(super) struct Pipeline {
 }
 
 impl Pipeline {
-    pub(super) fn new(device: &Device, _queue: &Queue, format: TextureFormat) -> Self {
+    pub fn new(
+        device: &Device,
+        _queue: &Queue,
+        format: TextureFormat,
+        frag_shader: ShaderModuleDescriptor,
+    ) -> Self {
         let vertex_buffer = device.create_buffer_init(&BufferInitDescriptor {
             label: None,
             usage: BufferUsages::VERTEX,
@@ -44,8 +49,7 @@ impl Pipeline {
         let index_count = INDICES.len();
 
         let vertex_shader = device.create_shader_module(include_wgsl!("./vertex.wgsl"));
-        let fragment_shader =
-            device.create_shader_module(include_spirv!(env!("fragment-shader.spv")));
+        let fragment_shader = device.create_shader_module(frag_shader);
 
         let uniform_buffer = device.create_buffer(&BufferDescriptor {
             label: None,
@@ -125,11 +129,11 @@ impl Pipeline {
         }
     }
 
-    pub(super) fn update(&mut self, queue: &Queue, uniform: &Uniform) {
+    pub fn update(&mut self, queue: &Queue, uniform: &Uniform) {
         queue.write_buffer(&self.uniform_buffer, 0, bytes_of(uniform));
     }
 
-    pub(super) fn render(&self, encoder: &mut CommandEncoder, target: &TextureView) {
+    pub fn render(&self, encoder: &mut CommandEncoder, target: &TextureView) {
         let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
             label: None,
             color_attachments: &[Some(RenderPassColorAttachment {

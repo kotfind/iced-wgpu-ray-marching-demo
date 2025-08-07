@@ -4,9 +4,9 @@ use iced::{
     Rectangle,
     widget::shader::{self, Storage, Viewport},
 };
-use wgpu::{CommandEncoder, Device, Queue, TextureFormat, TextureView};
+use wgpu::{CommandEncoder, Device, Queue, TextureFormat, TextureView, include_spirv};
 
-use crate::render::{pipeline::Pipeline, uniform::Uniform};
+use wgpu_frag::{Pipeline, Uniform};
 
 #[derive(Debug)]
 pub(super) struct Primitive {}
@@ -23,7 +23,12 @@ impl shader::Primitive for Primitive {
     ) {
         if !storage.has::<StorageData>() {
             storage.store(StorageData {
-                pipeline: Pipeline::new(device, queue, format),
+                pipeline: Pipeline::new(
+                    device,
+                    queue,
+                    format,
+                    include_spirv!(env!("fragment-shader.spv")),
+                ),
                 start_time: SystemTime::now(),
             });
         }
@@ -44,7 +49,7 @@ impl shader::Primitive for Primitive {
                     viewport.physical_size().width,
                     viewport.physical_size().height,
                 ],
-                _padding: [0.0],
+                ..Default::default()
             },
         );
     }

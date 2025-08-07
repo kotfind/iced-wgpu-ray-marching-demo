@@ -2,6 +2,11 @@
 resolver = "3"
 members = ["crates/*"]
 
+[workspace.dependencies]
+# XXX: hardcoded version
+# should be the same as in iced dependencies
+wgpu = { version = "0.19.4", features = ["spirv"] }
+
 [profile.release.build-override]
 opt-level = 3
 codegen-units = 16

@@ -3032,6 +3032,7 @@ dependencies = [
  "iced",
  "spirv-builder",
  "wgpu",
+ "wgpu-frag",
 ]
 
 [[package]]
@@ -4356,6 +4357,14 @@ dependencies = [
  "web-sys",
  "wgpu-hal",
  "wgpu-types",
+]
+
+[[package]]
+name = "wgpu-frag"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "wgpu",
 ]
 
 [[package]]

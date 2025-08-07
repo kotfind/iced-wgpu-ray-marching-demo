@@ -6,9 +6,9 @@ use crate::render::program::Program;
 pub enum Msg {}
 
 #[derive(Debug)]
-pub struct Shader {}
+pub struct Render {}
 
-impl Shader {
+impl Render {
     pub fn new() -> Self {
         Self {}
     }

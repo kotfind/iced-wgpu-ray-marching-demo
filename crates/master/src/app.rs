@@ -2,35 +2,35 @@ use std::time::Instant;
 
 use iced::{Element, Subscription, Task};
 
-use crate::render::{self, Shader};
+use crate::render::{self, Render};
 
 #[derive(Clone, Debug)]
 pub enum Msg {
-    ShaderMsg(render::Msg),
+    RenderMsg(render::Msg),
     Tick(Instant),
 }
 
 #[derive(Debug)]
 pub struct App {
-    shader: Shader,
+    render: Render,
 }
 
 impl Default for App {
     fn default() -> Self {
         Self {
-            shader: Shader::new(),
+            render: Render::new(),
         }
     }
 }
 
 impl App {
     pub fn view(&self) -> Element<'_, Msg> {
-        self.shader.view().map(Msg::ShaderMsg)
+        self.render.view().map(Msg::RenderMsg)
     }
 
     pub fn update(&mut self, msg: Msg) -> Task<Msg> {
         match msg {
-            Msg::ShaderMsg(msg) => self.shader.update(msg).map(Msg::ShaderMsg),
+            Msg::RenderMsg(msg) => self.render.update(msg).map(Msg::RenderMsg),
             Msg::Tick(_time) => {
                 // Just forces iced to redraw on each frame
                 Task::none()

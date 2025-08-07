@@ -1,8 +1,5 @@
-pub use widget::{Msg, Shader};
+pub use widget::{Msg, Render};
 
-mod data;
-mod pipeline;
 mod primitive;
 mod program;
-mod uniform;
 mod widget;
