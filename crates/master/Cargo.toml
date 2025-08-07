@@ -1,0 +1,15 @@
+[package]
+name = "rust-iced-shader-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.95"
+bytemuck = "1.23.1"
+iced = "0.13.1"
+# XXX: hardcoded version
+# should be the same as in iced dependencies
+wgpu = { version = "0.19.4", features = ["spirv"] }
+
+[build-dependencies]
+spirv-builder = { git = "https://github.com/rust-gpu/rust-gpu" }

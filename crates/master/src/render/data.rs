@@ -1,9 +1,7 @@
 use std::mem::size_of;
 
 use bytemuck::{Pod, Zeroable};
-use iced::widget::shader::wgpu::{
-    BufferAddress, VertexAttribute, VertexBufferLayout, VertexFormat, VertexStepMode,
-};
+use wgpu::{BufferAddress, VertexAttribute, VertexBufferLayout, VertexFormat, VertexStepMode};
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Pod, Zeroable)]

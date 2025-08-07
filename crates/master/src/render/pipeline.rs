@@ -1,17 +1,17 @@
 use bytemuck::{bytes_of, cast_slice};
-use iced::widget::shader::wgpu::{
-    include_spirv, include_wgsl,
-    util::{BufferInitDescriptor, DeviceExt},
+use wgpu::{
     BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayoutDescriptor,
     BindGroupLayoutEntry, BindingType, BlendState, Buffer, BufferBindingType, BufferDescriptor,
     BufferUsages, ColorTargetState, ColorWrites, CommandEncoder, Device, FragmentState,
     IndexFormat, LoadOp, MultisampleState, Operations, PipelineLayoutDescriptor, PrimitiveState,
     Queue, RenderPassColorAttachment, RenderPassDescriptor, RenderPipeline,
     RenderPipelineDescriptor, ShaderStages, StoreOp, TextureFormat, TextureView, VertexState,
+    include_spirv, include_wgsl,
+    util::{BufferInitDescriptor, DeviceExt},
 };
 
 use crate::render::{
-    data::{Vertex, INDICES, VERTICES},
+    data::{INDICES, VERTICES, Vertex},
     uniform::Uniform,
 };
 
@@ -45,7 +45,7 @@ impl Pipeline {
 
         let vertex_shader = device.create_shader_module(include_wgsl!("./vertex.wgsl"));
         let fragment_shader =
-            device.create_shader_module(include_spirv!(env!("fragment_shader.spv")));
+            device.create_shader_module(include_spirv!(env!("fragment-shader.spv")));
 
         let uniform_buffer = device.create_buffer(&BufferDescriptor {
             label: None,

@@ -1,13 +1,10 @@
 use std::time::SystemTime;
 
 use iced::{
-    widget::shader::{
-        self,
-        wgpu::{CommandEncoder, Device, Queue, TextureFormat, TextureView},
-        Storage, Viewport,
-    },
     Rectangle,
+    widget::shader::{self, Storage, Viewport},
 };
+use wgpu::{CommandEncoder, Device, Queue, TextureFormat, TextureView};
 
 use crate::render::{pipeline::Pipeline, uniform::Uniform};
 
